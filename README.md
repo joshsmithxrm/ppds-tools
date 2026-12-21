@@ -1,5 +1,13 @@
 # PPDS.Tools
 
+> [!IMPORTANT]
+> PPDS.Tools is retired. Published versions remain available to install from the [PowerShell Gallery](https://www.powershellgallery.com/packages/PPDS.Tools/) and will receive no further updates. Use the PPDS CLI. See the [migration guide](https://github.com/joshsmithxrm/power-platform-developer-suite/blob/develop/website/docs/guides/migrate-from-ppds-tools.md) for command equivalents and the [PPDS issue tracker](https://github.com/joshsmithxrm/power-platform-developer-suite/issues) for support.
+
+> [!CAUTION]
+> CLI 1.4.2 reads steps from `types` and ignores the `plugins` entries in a 1.1.0 `registrations.json`, so `ppds plugins clean` or `ppds plugins deploy --clean` can delete **every step of that assembly in Dataverse**.
+> Before deploying, comparing or cleaning, save your hand edits, re-extract with `ppds plugins extract --input <dll-or-nupkg> --output registrations.json --force`, verify that the file contains `types`, and reapply your edits.
+> Unlike `Remove-DataverseOrphanedSteps`, both CLI cleanup commands run without confirmation, so preview either one with `--dry-run` first.
+
 [![Build](https://github.com/joshsmithxrm/ppds-tools/actions/workflows/test.yml/badge.svg)](https://github.com/joshsmithxrm/ppds-tools/actions/workflows/test.yml)
 [![PowerShell Gallery](https://img.shields.io/powershellgallery/v/PPDS.Tools.svg)](https://www.powershellgallery.com/packages/PPDS.Tools/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -10,7 +18,7 @@ PowerShell module for Dataverse plugin deployment and data migration. Part of th
 
 ## Installation
 
-This source prepares **1.2.0-alpha3**, a prerelease repair of the CLI-wrapper API introduced in alpha2. Stable **1.1.0** uses the earlier native implementation and is unaffected. A source merge does not publish this prerelease.
+Stable **1.1.0** uses the native PowerShell implementation. Prerelease **1.2.0-alpha3** wraps the CLI and, when installing a missing CLI, does so without specifying a version. **1.4.1** is the only published CLI version the wrappers were tested with. Using 1.2.0-alpha3 with **CLI 2.0** is unsupported.
 
 ```powershell
 # Install the PowerShell module
