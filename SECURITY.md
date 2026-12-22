@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-PPDS.Tools is retired. No further versions are planned, so do not rely on security updates for any version of the module, 1.x included. Use the [PPDS CLI](https://github.com/joshsmithxrm/power-platform-developer-suite) instead. The [migration guide](https://github.com/joshsmithxrm/power-platform-developer-suite/blob/develop/website/docs/guides/migrate-from-ppds-tools.md) lists the matching commands.
+PPDS.Tools is retired. No further versions are planned, so do not rely on security updates for any version of the module, 1.x included. Use the [PPDS CLI](https://github.com/joshsmithxrm/power-platform-developer-suite) instead. The [migration guide](https://github.com/joshsmithxrm/power-platform-developer-suite/blob/main/website/docs/guides/migrate-from-ppds-tools.md) lists the matching commands.
 
 ---
 
