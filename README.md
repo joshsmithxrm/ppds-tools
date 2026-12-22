@@ -1,11 +1,18 @@
 # PPDS.Tools
 
 > [!IMPORTANT]
-> PPDS.Tools is retired. Published versions remain available to install from the [PowerShell Gallery](https://www.powershellgallery.com/packages/PPDS.Tools/) and will receive no further updates. Use the PPDS CLI. See the [migration guide](https://github.com/joshsmithxrm/power-platform-developer-suite/blob/develop/website/docs/guides/migrate-from-ppds-tools.md) for command equivalents and the [PPDS issue tracker](https://github.com/joshsmithxrm/power-platform-developer-suite/issues) for support.
+> PPDS.Tools is retired. Published versions remain available to install from the [PowerShell Gallery](https://www.powershellgallery.com/packages/PPDS.Tools/) and no further versions are planned. Use the PPDS CLI. See the [migration guide](https://github.com/joshsmithxrm/power-platform-developer-suite/blob/develop/website/docs/guides/migrate-from-ppds-tools.md) for command equivalents and the [PPDS issue tracker](https://github.com/joshsmithxrm/power-platform-developer-suite/issues) for support.
 
 > [!CAUTION]
 > CLI 1.4.2 reads steps from `types` and ignores the `plugins` entries in a 1.1.0 `registrations.json`, so `ppds plugins clean` or `ppds plugins deploy --clean` can delete **every step of that assembly in Dataverse**.
-> Before deploying, comparing or cleaning, save your hand edits, re-extract with `ppds plugins extract --input <dll-or-nupkg> --output registrations.json --force`, verify that the file contains `types`, and reapply your edits.
+>
+> Before deploying, comparing or cleaning:
+>
+> 1. Save a copy of the old file.
+> 2. Upgrade the plug-in project to PPDS.Plugins 3.0.0 or later and rebuild it. For an older build, CLI 1.4.2 reports success and writes an empty `types` list, which leads to the same deletion.
+> 3. Run `ppds plugins extract --input <dll-or-nupkg> --output registrations.json --force`.
+> 4. Check that each assembly lists the types and steps you expect under `types`, then reapply your hand edits.
+>
 > Unlike `Remove-DataverseOrphanedSteps`, both CLI cleanup commands run without confirmation, so preview either one with `--dry-run` first.
 
 [![Build](https://github.com/joshsmithxrm/ppds-tools/actions/workflows/test.yml/badge.svg)](https://github.com/joshsmithxrm/ppds-tools/actions/workflows/test.yml)
@@ -14,7 +21,7 @@
 
 PowerShell module for Dataverse plugin deployment and data migration. Part of the [Power Platform Developer Suite](https://github.com/joshsmithxrm/power-platform-developer-suite) ecosystem.
 
-> **Note:** For CI/CD automation, consider using [ppds-alm](https://github.com/joshsmithxrm/ppds-alm) templates which use the CLI directly. This module is for users who prefer PowerShell syntax.
+> **Note:** For CI/CD automation, consider using [ppds-alm](https://github.com/joshsmithxrm/ppds-alm) templates which use the CLI directly. The rest of this page is for people who still use the module.
 
 ## Installation
 
@@ -24,16 +31,16 @@ Stable **1.1.0** uses the native PowerShell implementation. Prerelease **1.2.0-a
 # Install the PowerShell module
 Install-Module PPDS.Tools -Scope CurrentUser -AllowPrerelease
 
-# Install the CLI tool (required)
-dotnet tool install --global PPDS.Cli
+# Install the CLI tool (required). Keep the version: CLI 2.0 is not supported.
+dotnet tool install --global PPDS.Cli --version 1.4.2
 ```
 
 **Requirements:**
 - PowerShell 7.0+
 - .NET 8.0+ SDK (for CLI tool)
-- PPDS.Cli dotnet tool
+- PPDS.Cli dotnet tool, version 1.4.x
 
-The wrapper contracts are tested against the published **PPDS.Cli 1.4.1** package. Offline extraction and schema analysis are also checked against the maintenance **1.4.2 candidate**; that candidate is not a published dependency. Authentication and Dataverse operations are covered at the mock CLI boundary, without live-service validation. See [CLI compatibility and testing](docs/CLI_COMPATIBILITY.md).
+The wrapper contracts are tested against the published **PPDS.Cli 1.4.1** package. For **1.4.2**, only offline extraction and schema analysis were checked, before it was published. The examples install 1.4.2 because it contains security fixes. Authentication and Dataverse operations are covered at the mock CLI boundary, without live-service validation. See [CLI compatibility and testing](docs/CLI_COMPATIBILITY.md).
 
 ---
 
@@ -168,7 +175,7 @@ ppds auth delete --name prod
 
 ## CI/CD Examples
 
-> **Tip:** For production CI/CD, consider [ppds-alm](https://github.com/joshsmithxrm/ppds-alm) which provides reusable workflow templates using the CLI directly. The examples below show how to use PPDS.Tools if you prefer PowerShell syntax in custom pipelines.
+> **Tip:** For production CI/CD, consider [ppds-alm](https://github.com/joshsmithxrm/ppds-alm) which provides reusable workflow templates using the CLI directly. The examples below are for existing pipelines that use PPDS.Tools.
 
 ### GitHub Actions
 
@@ -183,7 +190,7 @@ jobs:
 
       - name: Setup
         run: |
-          dotnet tool install --global PPDS.Cli
+          dotnet tool install --global PPDS.Cli --version 1.4.2
           Install-Module PPDS.Tools -Force -AllowPrerelease
         shell: pwsh
 
@@ -211,7 +218,7 @@ steps:
     inputs:
       targetType: inline
       script: |
-        dotnet tool install --global PPDS.Cli
+        dotnet tool install --global PPDS.Cli --version 1.4.2
         Install-Module PPDS.Tools -Force -AllowPrerelease
 
         Connect-DataverseEnvironment `
