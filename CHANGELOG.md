@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- PPDS.Tools is retired. No further module versions are planned.
+
 ## [1.2.0-alpha3] - 2026-10-30
 
 ### Fixed
