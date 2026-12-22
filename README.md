@@ -240,7 +240,6 @@ All cmdlets wrap the [`ppds`](https://github.com/joshsmithxrm/power-platform-dev
 
 - **Single source of truth** - CLI is the implementation
 - **Consistent behavior** - Same code path as CLI users
-- **Automatic updates** - CLI improvements benefit PowerShell users
 
 See [ADR-0001: CLI Wrapper Pattern](docs/adr/0001_CLI_WRAPPER_PATTERN.md) for details.
 
